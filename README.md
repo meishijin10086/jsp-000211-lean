@@ -31,3 +31,7 @@ lake env leanchecker JSP000211.Main
 ## License
 
 Apache-2.0 (see [`LICENSE`](LICENSE)).
+
+## Palomar Registry Layout (`palomar` branch)
+
+This branch adds the Lean 4 `module` headers, `JSP000211Challenge.lean` (statement of record with deliberate `sorry` placeholders for Comparator), `JSP000211Solution.lean` (zero-`sorry` verified proof module), `comparator.json`, and `formalization.yaml`. All zero-`sorry` claims in this README refer specifically to the checked Solution proofs in `JSP000211/Main.lean` and `JSP000211Solution.lean`, whereas `JSP000211Challenge.lean` intentionally uses `sorry` as required by `leanprover/comparator`.

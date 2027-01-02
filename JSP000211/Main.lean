@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # JSP-000211 (Erdős Problem #240): Prime-Generated Integer Gaps (Tijdeman 1973 & Pólya 1918)
@@ -17,6 +19,8 @@ This file provides a 100% clean-room, unconditional Lean 4.36 formalization of:
 
 Zero `sorry`, zero `admit`, zero `native_decide`, strictly standard axioms.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Finset Polynomial
 

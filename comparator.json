@@ -1,0 +1,16 @@
+{
+  "challenge_module": "JSP000211Challenge",
+  "solution_module": "JSP000211Solution",
+  "theorem_names": [
+    "Erdos240.erdos_240",
+    "Erdos240.erdos_240.variants.tijdeman_epsilon",
+    "Erdos240.erdos_240.variants.finite",
+    "Erdos240.baker_rational_primes"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

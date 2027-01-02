@@ -1,4 +1,6 @@
-import JSP000211.Main
+module
+
+public import JSP000211.Main
 
 #print axioms Erdos240.erdos_240
 #print axioms Erdos240.erdos_240.variants.tijdeman_epsilon

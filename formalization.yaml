@@ -1,0 +1,68 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #240: Prime-Generated Integer Gaps (Tijdeman 1973 & Pólya 1918)"
+  description: >-
+    A self-contained Lean 4 formalization of Erdős Problem #240 on consecutive gaps a_{i+1} - a_i
+    among P-smooth integers. Proving Siegel's lemma, real-variable Hermite interpolation, and an
+    effective Baker (1966) lower bound for linear forms in logarithms of rational primes
+    (baker_rational_primes) from scratch, we establish Pólya's theorem for finite nonempty sets
+    of primes (erdos_240.variants.finite), Tijdeman's quantitative Theorem 7
+    (erdos_240.variants.tijdeman_epsilon), and the main theorem (erdos_240) that an infinite set
+    of primes P exists whose generated integers have gaps tending to infinity. The three Erdős
+    #240 statements and definitions derive from FormalConjectures/ErdosProblems/240.lean and
+    675.lean, alongside the standalone Baker theorem; the verified Solution proofs contain zero
+    sorry placeholders and use strictly standard Lean axioms.
+  authors: ["meishijin10086"]
+  responsible_maintainers: ["meishijin10086"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J86", "11N25"]
+
+sources:
+  - title: "On integers with many small prime factors"
+    authors: ["Robert Tijdeman"]
+    id: "https://www.numdam.org/item/CM_1973__26_3_319_0/"
+    type: "paper"
+    location: "Compositio Mathematica 26 (1973), 319-330, Theorem 7"
+    relationship: formalizes
+    note: "Formalizes Tijdeman's quantitative gap theorem and its corollary resolving Erdős Problem #240."
+    author_endorsement: "not-contacted"
+  - title: "Zur arithmetischen Untersuchung der Polynome"
+    authors: ["George Pólya"]
+    id: "doi:10.1007/BF01203609"
+    type: "paper"
+    location: "Mathematische Zeitschrift 1 (1918), 143-148"
+    relationship: formalizes
+    note: "Formalizes the finite-prime-set case erdos_240.variants.finite via Baker's method."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: adapts
+    note: >-
+      Upstream provenance for definitions (Erdos675.composedOf, Erdos240.a) and target statements
+      in FormalConjectures/ErdosProblems/240.lean; all proofs in this repository were developed
+      independently in clean-room style.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+      tool_setup: >-
+        Lean 4.36.0 with Mathlib (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842),
+        verified via lake build, #print axioms audit, and external leanchecker replay.
+  notes: >-
+    Developed and directed by meishijin10086 with AI assistance from Google Gemini. The checked
+    Solution proofs contain zero sorry, admit, native_decide, or custom axioms (the Challenge
+    module carries deliberate sorry placeholders as required by Comparator).
+
+review:
+  status: "unchecked"
+  notes: >-
+    Mechanically verified locally with lake build, lake env lean Check.lean, and leanchecker
+    using only [propext, Classical.choice, Quot.sound]. No independent human editorial review
+    is recorded prior to Palomar submission.
